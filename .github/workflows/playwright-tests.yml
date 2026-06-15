@@ -1,0 +1,61 @@
+name: AI Playwright Tests
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    services:
+      docker:
+        image: mcr.microsoft.com/playwright/java:v1.42.0
+
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        
+    - name: Cache Maven packages
+      uses: actions/cache@v3
+      with:
+        path: ~/.m2/repository
+        key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
+        restore-keys: ${{ runner.os }}-m2
+        
+    - name: Install dependencies
+      run: mvn clean install -DskipTests
+      
+    - name: Download Playwright Browsers
+      run: mvn exec:java -Dexec.mainClass="com.qa.utils.PlaywrightSetup"
+      
+    - name: Run Tests
+      run: mvn test -Dheadless=true
+      
+    - name: Upload Test Results
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: test-results
+        path: test-output/
+        
+    - name: Upload Screenshots on Failure
+      if: failure()
+      uses: actions/upload-artifact@v4
+      with:
+        name: screenshots
+        path: test-output/screenshots/
+        
+    - name: Generate Coverage Report
+      run: |
+        echo "## Test Coverage Report" >> $GITHUB_STEP_SUMMARY
+        echo "Tests executed from MemoryTracker" >> $GITHUB_STEP_SUMMARY
+        cat src/test/resources/memory/testedModules.json >> $GITHUB_STEP_SUMMARY || echo "Memory file not available" >> $GITHUB_STEP_SUMMARY

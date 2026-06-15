@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="AI-Powered Playwright Testing Suite" parallel="tests" thread-count="3">
+    <listeners>
+        <listener class-name="com.qa.utils.TestListener"/>
+    </listeners>
+
+    <!-- Authentication Tests -->
+    <test name="Authentication Tests" enabled="true">
+        <classes>
+            <class name="com.qa.auth.LoginTests"/>
+        </classes>
+    </test>
+
+    <!-- Exploratory Tests -->
+    <test name="Exploratory Tests" enabled="true">
+        <classes>
+            <class name="com.qa.exploratory.ExploratoryTests"/>
+        </classes>
+    </test>
+
+    <!-- Dashboard Tests -->
+    <test name="Dashboard Tests" enabled="false">
+        <classes>
+            <class name="com.qa.modules.DashboardTests"/>
+        </classes>
+    </test>
+
+    <!-- Module Tests -->
+    <test name="Module Tests" enabled="false">
+        <packages>
+            <package name="com.qa.modules.*"/>
+        </packages>
+    </test>
+
+    <!-- E2E Tests -->
+    <test name="E2E Tests" enabled="false">
+        <classes>
+            <class name="com.qa.e2e.CompleteFlowTests"/>
+        </classes>
+    </test>
+</suite>

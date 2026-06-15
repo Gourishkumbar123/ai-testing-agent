@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  playwright-tests:
+    build: .
+    container_name: ai-playwright-tests
+    environment:
+      - BASE_URL=${BASE_URL:-https://example.com}
+      - BROWSER=${BROWSER:-chromium}
+      - HEADLESS=true
+    volumes:
+      - ./test-output:/app/test-output
+      - ./src/test/resources/memory:/app/src/test/resources/memory
+    profiles:
+      - auth
+      - all
+
+  playwright-chromium:
+    build: .
+    container_name: ai-playwright-chromium
+    command: mvn test -Dtest=LoginTests
+    environment:
+      - BROWSER=chromium
+    profiles:
+      - browser
+
+  playwright-firefox:
+    build: .
+    container_name: ai-playwright-firefox
+    command: mvn test -Dtest=LoginTests -Dplaywright.browser=firefox
+    environment:
+      - BROWSER=firefox
+    profiles:
+      - browser
+
+  playwright-report:
+    build: .
+    container_name: ai-playwright-report
+    command: tail -f /dev/null
+    volumes:
+      - ./test-output:/app/test-output
+    profiles:
+      - report

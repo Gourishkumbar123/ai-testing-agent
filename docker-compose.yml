@@ -1,43 +1,127 @@
 version: '3.8'
 
 services:
+  # Main test runner
   playwright-tests:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
     container_name: ai-playwright-tests
     environment:
       - BASE_URL=${BASE_URL:-https://example.com}
       - BROWSER=${BROWSER:-chromium}
+      - HEADLESS=${HEADLESS:-true}
+      - TIMEOUT=${TIMEOUT:-30000}
+      - PARALLEL_THREADS=${PARALLEL_THREADS:-3}
+      - SCREENSHOT_ON_FAILURE=true
+      - VIDEO_RECORDING=false
+      - JAVA_OPTS=-Xmx512m
+    volumes:
+      - test-results:/app/test-output
+      - memory-data:/app/src/test/resources/memory
+    networks:
+      - test-network
+    restart: on-failure
+    profiles:
+      - all
+      - tests
+
+  # Chromium browser tests
+  playwright-chromium:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-playwright-chromium
+    command: ["mvn", "test", "-Dtest=LoginTests", "-Dplaywright.browser=chromium"]
+    environment:
+      - BROWSER=chromium
       - HEADLESS=true
+    profiles:
+      - browser-chrome
+
+  # Firefox browser tests
+  playwright-firefox:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-playwright-firefox
+    command: ["mvn", "test", "-Dtest=LoginTests", "-Dplaywright.browser=firefox"]
+    environment:
+      - BROWSER=firefox
+      - HEADLESS=true
+    profiles:
+      - browser-firefox
+
+  # WebKit browser tests
+  playwright-webkit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-playwright-webkit
+    command: ["mvn", "test", "-Dtest=LoginTests", "-Dplaywright.browser=webkit"]
+    environment:
+      - BROWSER=webkit
+      - HEADLESS=true
+    profiles:
+      - browser-webkit
+
+  # Parallel test execution
+  playwright-parallel:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-playwright-parallel
+    command: ["mvn", "test", "-Dparallel.threads=4"]
+    environment:
+      - PARALLEL_THREADS=4
+      - HEADLESS=true
+    deploy:
+      replicas: 2
+      resources:
+        limits:
+          cpus: '2'
+          memory: 1G
+    profiles:
+      - parallel
+
+  # Report viewer (lightweight)
+  playwright-report:
+    image: nginx:alpine
+    container_name: ai-playwright-report
+    ports:
+      - "8080:80"
+    volumes:
+      - test-results:/usr/share/nginx/html/test-output:ro
+    networks:
+      - test-network
+    profiles:
+      - report
+
+  # CI/CD pipeline runner
+  playwright-ci:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-playwright-ci
+    command: ["mvn", "test"]
+    environment:
+      - CI=true
+      - HEADLESS=true
+      - BROWSER=chromium
     volumes:
       - ./test-output:/app/test-output
       - ./src/test/resources/memory:/app/src/test/resources/memory
+    networks:
+      - test-network
     profiles:
-      - auth
-      - all
+      - ci
 
-  playwright-chromium:
-    build: .
-    container_name: ai-playwright-chromium
-    command: mvn test -Dtest=LoginTests
-    environment:
-      - BROWSER=chromium
-    profiles:
-      - browser
+networks:
+  test-network:
+    driver: bridge
 
-  playwright-firefox:
-    build: .
-    container_name: ai-playwright-firefox
-    command: mvn test -Dtest=LoginTests -Dplaywright.browser=firefox
-    environment:
-      - BROWSER=firefox
-    profiles:
-      - browser
-
-  playwright-report:
-    build: .
-    container_name: ai-playwright-report
-    command: tail -f /dev/null
-    volumes:
-      - ./test-output:/app/test-output
-    profiles:
-      - report
+volumes:
+  test-results:
+    driver: local
+  memory-data:
+    driver: local

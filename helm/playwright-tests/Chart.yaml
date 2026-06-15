@@ -1,0 +1,17 @@
+apiVersion: v2
+name: playwright-tests
+description: AI-Powered Playwright E2E Testing Framework
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - playwright
+  - testing
+  - e2e
+  - automation
+  - ai
+maintainers:
+  - name: QA Team
+    email: qa@example.com
+sources:
+  - https://github.com/Gourishkumbar123/ai-testing-agent

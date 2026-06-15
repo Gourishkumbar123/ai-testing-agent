@@ -1,0 +1,157 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: playwright-tests
+  labels:
+    app: playwright-tests
+    version: v1.0.0
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: playwright-tests
+  template:
+    metadata:
+      labels:
+        app: playwright-tests
+        version: v1.0.0
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+    spec:
+      serviceAccountName: playwright-tests-sa
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        fsGroup: 1001
+      containers:
+      - name: tests
+        image: YOUR_REGISTRY/playwright-tests:1.0.0
+        imagePullPolicy: Always
+        env:
+        - name: BASE_URL
+          valueFrom:
+            configMapKeyRef:
+              name: playwright-config
+              key: base_url
+        - name: BROWSER
+          valueFrom:
+            configMapKeyRef:
+              name: playwright-config
+              key: browser
+        - name: TIMEOUT
+          value: "30000"
+        - name: JAVA_OPTS
+          value: "-Xmx512m -XX:+UseContainerSupport"
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: http
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m"
+        volumeMounts:
+        - name: test-output
+          mountPath: /app/test-output
+        - name: memory-data
+          mountPath: /app/src/test/resources/memory
+      volumes:
+      - name: test-output
+        persistentVolumeClaim:
+          claimName: playwright-results-pvc
+      - name: memory-data
+        persistentVolumeClaim:
+          claimName: playwright-memory-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: playwright-tests-svc
+  labels:
+    app: playwright-tests
+spec:
+  type: ClusterIP
+  ports:
+  - port: 80
+    targetPort: 8080
+    protocol: TCP
+    name: http
+  selector:
+    app: playwright-tests
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: playwright-config
+data:
+  base_url: "https://example.com"
+  browser: "chromium"
+  parallel_threads: "3"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: playwright-results-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: playwright-memory-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 100Mi
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: playwright-tests-sa
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: playwright-tests-role
+rules:
+- apiGroups: [""]
+  resources: ["pods", "pods/log"]
+  verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: playwright-tests-rolebinding
+subjects:
+- kind: ServiceAccount
+  name: playwright-tests-sa
+roleRef:
+  kind: Role
+  name: playwright-tests-role
+  apiGroup: rbac.authorization.k8s.io

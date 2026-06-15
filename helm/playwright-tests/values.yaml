@@ -1,0 +1,183 @@
+# Default values for Playwright tests Helm chart
+# This file contains the default configuration for deploying the framework
+
+replicaCount: 2
+
+image:
+  repository: YOUR_REGISTRY/playwright-tests
+  pullPolicy: Always
+  tag: "1.0.0"
+
+imagePullSecrets: []
+# - name: regcred
+
+serviceAccount:
+  create: true
+  name: "playwright-tests-sa"
+
+# Service configuration
+service:
+  type: ClusterIP
+  port: 80
+
+# Ingress configuration
+ingress:
+  enabled: true
+  className: "nginx"
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+  hosts:
+    - host: playwright-tests.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: playwright-tests-tls
+      hosts:
+        - playwright-tests.example.com
+
+# Configuration via ConfigMap
+config:
+  base_url: "https://example.com"
+  browser: "chromium"
+  headless: "true"
+  timeout: "30000"
+  parallel_threads: "3"
+  screenshot_on_failure: "true"
+  video_recording: "false"
+
+# Environment variables
+env:
+  JAVA_OPTS: "-Xmx512m -XX:+UseContainerSupport"
+  # BASE_URL: ""  # Override from config
+  # BROWSER: ""   # Override from config
+
+# Resources configuration
+resources:
+  limits:
+    cpu: 1000m
+    memory: 1Gi
+  requests:
+    cpu: 250m
+    memory: 256Mi
+
+# Persistence for test results
+persistence:
+  enabled: true
+  storageClass: ""
+  testResults:
+    size: 5Gi
+    accessMode: ReadWriteOnce
+  memoryData:
+    size: 100Mi
+    accessMode: ReadWriteOnce
+
+# Liveness and readiness probes
+probes:
+  enabled: true
+  livenessProbe:
+    path: /health
+    initialDelaySeconds: 30
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+  readinessProbe:
+    path: /ready
+    initialDelaySeconds: 10
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 3
+
+# Node affinity and tolerations
+nodeSelector: {}
+
+tolerations: []
+
+affinity:
+  podAntiAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+    - weight: 100
+      podAffinityTerm:
+        labelSelector:
+          matchExpressions:
+          - key: app
+            operator: In
+            values:
+            - playwright-tests
+        topologyKey: kubernetes.io/hostname
+
+# Security context
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 1001
+  fsGroup: 1001
+  capabilities:
+    drop:
+    - ALL
+
+# Pod annotations
+podAnnotations:
+  prometheus.io/scrape: "true"
+  prometheus.io/port: "8080"
+  prometheus.io/path: /metrics
+
+# Pod labels
+podLabels: {}
+
+# Extra volumes and volume mounts
+extraVolumes: []
+# - name: secret-volume
+#   secret:
+#     secretName: test-secrets
+
+extraVolumeMounts: []
+# - name: secret-volume
+#   mountPath: /secrets
+#   readOnly: true
+
+# Init containers
+initContainers: []
+# - name: init-check
+#   image: busybox:1.36
+#   command: ['sh', '-c', 'echo "Init container"']
+
+# Sidecar containers
+sidecars: []
+# - name: logging-sidecar
+#   image: busybox:1.36
+#   command: ['sh', '-c', 'tail -f /var/log/app.log']
+
+# Autoscaling
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: 80
+
+# RBAC configuration
+rbac:
+  create: true
+  rules:
+    - apiGroups: [""]
+      resources: ["pods", "pods/log"]
+      verbs: ["get", "list"]
+
+# Network policies
+networkPolicy:
+  enabled: false
+  # egress:
+  #   - {}
+  # ingress:
+  #   - from:
+  #     - podSelector: {}
+
+# CronJob for scheduled test runs
+cronJob:
+  enabled: false
+  schedule: "0 2 * * *"  # Run at 2 AM daily
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  concurrencyPolicy: Forbid
+  suspend: false

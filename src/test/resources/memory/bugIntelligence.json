@@ -1,1 +1,54 @@
-{}
+{
+  "bugs": [
+    {
+      "id": "CSP-001",
+      "module": "Travel Module",
+      "severity": "LOW",
+      "type": "Content Security Policy",
+      "description": "Font loading violation for icomoon font in Travel module. CSP directive 'font-src' blocks loading from own domain.",
+      "url": "https://travel.uat.vatechventures.com",
+      "details": "Loading the font 'https://travel.uat.vatechventures.com/assets/fonts/icomoon.8b2e4f77166b3f4e28b2.ttf' violates Content Security Policy",
+      "timestamp": "2026-06-16T08:41:33",
+      "status": "KNOWN",
+      "workaround": "Font fallback should render correctly in most browsers"
+    },
+    {
+      "id": "UX-001",
+      "module": "Dashboard",
+      "severity": "LOW",
+      "type": "UI Issue",
+      "description": "Employee name displays as 'GUNDEFINED' instead of actual employee name",
+      "url": "https://benefits.uat.vatechventures.com/dashboard",
+      "timestamp": "2026-06-16T08:40:00",
+      "status": "KNOWN"
+    },
+    {
+      "id": "PERF-001",
+      "module": "Finances Module",
+      "severity": "LOW",
+      "type": "Performance",
+      "description": "Passbook page load time exceeds 3 seconds (measured: 3567ms)",
+      "url": "https://benefits.uat.vatechventures.com/passbook",
+      "timestamp": "2026-06-16T08:42:17",
+      "status": "KNOWN",
+      "recommendation": "Consider optimizing database queries or adding loading indicators"
+    }
+  ],
+  "known_issues": [
+    {
+      "title": "Session Timeout Handling",
+      "description": "Session timeout behavior needs verification - users may lose unsaved work",
+      "priority": "MEDIUM"
+    },
+    {
+      "title": "Multi-tab Session Management",
+      "description": "Behavior when opening multiple tabs with same session",
+      "priority": "LOW"
+    }
+  ],
+  "test_patterns": {
+    "flaky_tests": [],
+    "retry_patterns": ["Login with session reuse", "Navigation after long idle"]
+  },
+  "last_updated": "2026-06-16T08:42:00"
+}

@@ -1,0 +1,546 @@
+{
+  "execution_info": {
+    "start_time": "2026-06-16T09:32:39.961076"
+  },
+  "coverage": {
+    "total": 90,
+    "passed": 60,
+    "failed": 30
+  },
+  "flows_tested": [
+    "Login \u2192 Dashboard",
+    "Navigation: Dashboard \u2194 Expenses \u2194 Finances \u2194 Travel",
+    "E2E: Dashboard \u2192 Expenses",
+    "E2E: Finances \u2192 Passbook",
+    "E2E: Travel Search",
+    "User Journey: 5 pages visited"
+  ],
+  "bugs_found": [
+    {
+      "id": "CSP-001",
+      "severity": "LOW",
+      "module": "Travel",
+      "description": "Content Security Policy blocks font loading"
+    }
+  ],
+  "modules": {
+    "Login Module": {
+      "description": "Multi-step login with Mobile/Email \u2192 Password \u2192 Profile",
+      "features": [
+        "Mobile login",
+        "Email login",
+        "Password entry",
+        "Profile selection",
+        "OTP option"
+      ]
+    },
+    "Dashboard Module": {
+      "description": "Main landing page with widgets and navigation",
+      "sections": [
+        "Header",
+        "Navigation",
+        "Wallet Balances",
+        "Employee Info",
+        "Notifications",
+        "ASK MILO",
+        "Footer"
+      ]
+    },
+    "Expenses Module": {
+      "description": "Expense tracking with 15+ categories and filtering",
+      "categories": [
+        "Attire",
+        "Entertainment",
+        "Food",
+        "Imprest",
+        "Reimbursement",
+        "Card",
+        "Cash",
+        "Mileage",
+        "QR",
+        "Wallet Loads"
+      ],
+      "features": [
+        "Filters",
+        "Search",
+        "Date Range",
+        "Pagination",
+        "Transaction Table"
+      ]
+    },
+    "Finances Module": {
+      "description": "Wallet passbook with transaction history",
+      "features": [
+        "Wallet Selector",
+        "Date Filters",
+        "Modify",
+        "Transaction Table",
+        "Balance Display"
+      ]
+    },
+    "Travel Module": {
+      "description": "Flight and hotel booking platform",
+      "features": [
+        "Flight Search",
+        "Hotel Search",
+        "Trip Types",
+        "Location Selection",
+        "Date Selection",
+        "Traveller Selection",
+        "Your Trips"
+      ]
+    }
+  },
+  "tests": [
+    {
+      "name": "Login - URL Loads",
+      "status": "PASSED",
+      "message": "Login page accessible"
+    },
+    {
+      "name": "Login - Sign in text",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Login - Mobile/Email tabs",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Login - Next button",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Login - Privacy Policy",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Login - Terms of Use",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Login Flow - Completed",
+      "status": "PASSED",
+      "message": "Successfully logged in and reached dashboard"
+    },
+    {
+      "name": "Dashboard - Logo",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Navigation Menu",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Home Link",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Expenses Link",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Finances Link",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Travel Link",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Wallet Balances",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Cards & Wallets",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Employee Section",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - KYC Status",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Greeting",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - User Name",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Notifications",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - ASK MILO",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Company Balance",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Support Phone",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Support Email",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard Module",
+      "status": "PASSED",
+      "message": "16/17 elements verified"
+    },
+    {
+      "name": "Dashboard - ASK MILO Opens",
+      "status": "PASSED",
+      "message": "Chatbot clickable"
+    },
+    {
+      "name": "Dashboard - Notifications Count",
+      "status": "PASSED",
+      "message": "Shows notification count"
+    },
+    {
+      "name": "Dashboard - Personalized Greeting",
+      "status": "PASSED",
+      "message": "Shows time-based greeting"
+    },
+    {
+      "name": "Expenses - Filters Section",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Search Inputs",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Attire Category",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Entertainment Category",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Food Category",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Imprest Category",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Reimbursement Category",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Card Transaction",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Cash Category",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Mileage Category",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - QR Transactions",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Wallet Loads",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - All Expenses Tab",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Creation Date Filter",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Transaction Table",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Expenses Module",
+      "status": "PASSED",
+      "message": "3/15 features verified"
+    },
+    {
+      "name": "Expenses - Table Transaction ID",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Table Date",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Table Merchant",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Table Type",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Table Amount",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Finances - Wallet Selector",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Finances - Date Filters",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Finances - Modify Button",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Finances - Balance Display",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Finances - Transaction Table",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Finances - Type Column",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Finances - Withdraw Column",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Finances - Deposit Column",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Finances - Balance Column",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Finances Module",
+      "status": "PASSED",
+      "message": "8/9 features verified"
+    },
+    {
+      "name": "Finances - Balance Shown",
+      "status": "PASSED",
+      "message": "Balance section present"
+    },
+    {
+      "name": "Finances - Modify Button",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Travel - Book Flight Header",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Travel - Find Perfect Flight",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Travel - Flights Tab",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Travel - Hotels Tab",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Travel - One Way Option",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Travel - Round Trip Option",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Travel - From Selector",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Travel - To Selector",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Travel - Departure Date",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Travel - Return Date",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Travel - Travellers",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Travel - Economy Class",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Travel - Search Flights Button",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Travel - Your Trips",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Travel Module",
+      "status": "PASSED",
+      "message": "2/14 features verified"
+    },
+    {
+      "name": "Travel - Hotels Tab Switch",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Navigation - Expenses Link",
+      "status": "PASSED",
+      "message": "Navigates to https://benefits.uat.vatechventures.com/expense"
+    },
+    {
+      "name": "Navigation - Finances Link",
+      "status": "PASSED",
+      "message": "Navigates to https://benefits.uat.vatechventures.com/passbook"
+    },
+    {
+      "name": "Navigation - Travel Link",
+      "status": "PASSED",
+      "message": "Navigates to https://benefits.uat.vatechventures.com/travel"
+    },
+    {
+      "name": "Navigation - Home Link",
+      "status": "PASSED",
+      "message": "Navigates to https://benefits.uat.vatechventures.com/dashboard"
+    },
+    {
+      "name": "Navigation Module",
+      "status": "PASSED",
+      "message": "All 4 navigation paths working"
+    },
+    {
+      "name": "E2E - Dashboard View",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "E2E - Expenses View",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "E2E - Finances View",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "E2E - Travel View",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "E2E - User Journey",
+      "status": "PASSED",
+      "message": "5/5 steps completed"
+    },
+    {
+      "name": "Performance",
+      "status": "PASSED",
+      "message": "All pages load < 3s (avg: 624ms)"
+    },
+    {
+      "name": "Bug UX-001 - GUNDEFINED",
+      "status": "FIXED",
+      "message": "Employee name now displays correctly"
+    },
+    {
+      "name": "Bug CSP-001 - Font CSP",
+      "status": "CONFIRMED",
+      "message": "2 CSP errors"
+    }
+  ]
+}

@@ -1,1 +1,52 @@
-{}
+{
+  "nodes": {
+    "VATECH Benefits App": {
+      "type": "application",
+      "url": "https://benefits.uat.vatechventures.com",
+      "children": ["Login", "Dashboard"]
+    },
+    "Login": {
+      "type": "page",
+      "url": "/login",
+      "children": ["Mobile Input", "Email Input", "Next Button", "Password Input", "Sign In Button", "Profile Selection"],
+      "description": "Multi-step authentication flow"
+    },
+    "Dashboard": {
+      "type": "page",
+      "url": "/dashboard",
+      "children": ["Wallet Balances", "Employee Info", "Navigation Menu"],
+      "description": "Main landing page after authentication"
+    },
+    "Expenses": {
+      "type": "page",
+      "url": "/expense",
+      "children": ["Filters", "Search", "Expense Table", "Categories"],
+      "categories": ["Attire", "Entertainment", "Food", "Imprest", "Reimbursement", "Card Transaction", "Cash", "Mileage", "Organisation Load Money", "QR Refund Credit", "QR Transaction Debit", "Reversal", "Wallet Load Credit", "Wallet Load Debit", "Wallet Withdraw Credit"]
+    },
+    "Finances": {
+      "type": "page",
+      "url": "/passbook",
+      "children": ["Wallet Selector", "Date Range Filter", "Transaction Table", "Balance Display"],
+      "description": "Passbook showing wallet transactions"
+    },
+    "Travel": {
+      "type": "page",
+      "url": "/travel",
+      "children": ["Flights Tab", "Hotels Tab", "Trip Type Selector", "Location Inputs", "Search Button"],
+      "description": "Flight and hotel booking module"
+    }
+  },
+  "edges": [
+    {"from": "VATECH Benefits App", "to": "Login", "type": "redirect"},
+    {"from": "Login", "to": "Dashboard", "type": "post_auth"},
+    {"from": "Dashboard", "to": "Expenses", "type": "navigation"},
+    {"from": "Dashboard", "to": "Finances", "type": "navigation"},
+    {"from": "Dashboard", "to": "Travel", "type": "navigation"}
+  ],
+  "test_coverage": {
+    "total_pages": 5,
+    "tested_pages": 5,
+    "coverage_percentage": 100,
+    "last_updated": "2026-06-16T08:42:00"
+  }
+}

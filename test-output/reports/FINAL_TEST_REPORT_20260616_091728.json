@@ -1,0 +1,262 @@
+{
+  "execution_info": {
+    "start_time": "2026-06-16T09:17:08.238845",
+    "end_time": null,
+    "duration_seconds": 0
+  },
+  "coverage": {
+    "total": 32,
+    "passed": 28,
+    "failed": 4,
+    "skipped": 0
+  },
+  "modules_discovered": {
+    "Login Page": "Multi-step login: Mobile \u2192 Password \u2192 Profile",
+    "Login - Mobile Option": "Mobile number login",
+    "Login - Email Option": "Email login option",
+    "Login - OTP Option": "Sign in with OTP",
+    "Login - Profile Selection": "Multi-profile user selection",
+    "Dashboard": "Main landing page with widgets",
+    "Dashboard - Wallet": "Wallet balances section",
+    "Dashboard - Employee": "Employee info and KYC",
+    "Dashboard - Notifications": "Notifications widget",
+    "Dashboard - Chatbot": "ASK MILO AI assistant",
+    "Dashboard - Balance": "Company balance breakdown",
+    "Dashboard - Footer": "Support contact info",
+    "Travel Module": "Flight and hotel booking",
+    "Travel - Flights": "Flight search and booking",
+    "Travel - Hotels": "Hotel search and booking",
+    "Travel - Locations": "Origin and destination selection",
+    "Travel - Dates": "Travel date selection",
+    "Travel - Your Trips": "Booked trips display",
+    "Navigation": "Main menu with 4 items"
+  },
+  "elements_discovered": {},
+  "bugs_found": [],
+  "tests": [
+    {
+      "name": "Login - Page Load",
+      "status": "PASSED",
+      "message": "Title: Vatech Benefits",
+      "duration": 0.05,
+      "timestamp": "2026-06-16T09:17:15.982200"
+    },
+    {
+      "name": "Dashboard - Wallet Balances",
+      "status": "PASSED",
+      "message": "Element visible",
+      "duration": 0.0,
+      "timestamp": "2026-06-16T09:17:18.735250"
+    },
+    {
+      "name": "Dashboard - Cards & Wallets",
+      "status": "PASSED",
+      "message": "Element visible",
+      "duration": 0.0,
+      "timestamp": "2026-06-16T09:17:18.735290"
+    },
+    {
+      "name": "Dashboard - Employee Section",
+      "status": "PASSED",
+      "message": "Element visible",
+      "duration": 0.0,
+      "timestamp": "2026-06-16T09:17:18.735306"
+    },
+    {
+      "name": "Dashboard - KYC Status",
+      "status": "PASSED",
+      "message": "Element visible",
+      "duration": 0.0,
+      "timestamp": "2026-06-16T09:17:18.735320"
+    },
+    {
+      "name": "Dashboard - Greeting",
+      "status": "PASSED",
+      "message": "Element visible",
+      "duration": 0.0,
+      "timestamp": "2026-06-16T09:17:18.735330"
+    },
+    {
+      "name": "Dashboard - User Name",
+      "status": "PASSED",
+      "message": "Element visible",
+      "duration": 0.0,
+      "timestamp": "2026-06-16T09:17:18.735342"
+    },
+    {
+      "name": "Dashboard - Notifications",
+      "status": "PASSED",
+      "message": "Element visible",
+      "duration": 0.0,
+      "timestamp": "2026-06-16T09:17:18.735354"
+    },
+    {
+      "name": "Dashboard - ASK MILO",
+      "status": "PASSED",
+      "message": "Element visible",
+      "duration": 0.0,
+      "timestamp": "2026-06-16T09:17:18.735370"
+    },
+    {
+      "name": "Dashboard - Company Balance",
+      "status": "PASSED",
+      "message": "Element visible",
+      "duration": 0.0,
+      "timestamp": "2026-06-16T09:17:18.735380"
+    },
+    {
+      "name": "Dashboard - Footer Phone",
+      "status": "PASSED",
+      "message": "Element visible",
+      "duration": 0.0,
+      "timestamp": "2026-06-16T09:17:18.735391"
+    },
+    {
+      "name": "Dashboard - Footer Email",
+      "status": "PASSED",
+      "message": "Element visible",
+      "duration": 0.0,
+      "timestamp": "2026-06-16T09:17:18.735410"
+    },
+    {
+      "name": "Expenses - Page Load",
+      "status": "PASSED",
+      "message": "Expense page loaded",
+      "duration": 0,
+      "timestamp": "2026-06-16T09:17:21.946639"
+    },
+    {
+      "name": "Expenses - Filters",
+      "status": "PASSED",
+      "message": "Filter section",
+      "duration": 0,
+      "timestamp": "2026-06-16T09:17:21.959114"
+    },
+    {
+      "name": "Expenses - Tests",
+      "status": "FAILED",
+      "message": "'async_generator' object is not iterable",
+      "duration": 0,
+      "timestamp": "2026-06-16T09:17:21.959149"
+    },
+    {
+      "name": "Finances - Page Load",
+      "status": "PASSED",
+      "message": "Passbook page loaded",
+      "duration": 0,
+      "timestamp": "2026-06-16T09:17:26.853487"
+    },
+    {
+      "name": "Finances - Wallet Selector",
+      "status": "PASSED",
+      "message": "Wallet dropdown",
+      "duration": 0,
+      "timestamp": "2026-06-16T09:17:26.864878"
+    },
+    {
+      "name": "Finances - Date Filters",
+      "status": "PASSED",
+      "message": "Found 2 date inputs",
+      "duration": 0,
+      "timestamp": "2026-06-16T09:17:26.866607"
+    },
+    {
+      "name": "Finances - Modify Button",
+      "status": "PASSED",
+      "message": "Apply filters",
+      "duration": 0,
+      "timestamp": "2026-06-16T09:17:26.868298"
+    },
+    {
+      "name": "Finances - Balance Display",
+      "status": "PASSED",
+      "message": "Wallet balance",
+      "duration": 0,
+      "timestamp": "2026-06-16T09:17:26.871045"
+    },
+    {
+      "name": "Finances - Tests",
+      "status": "FAILED",
+      "message": "'async_generator' object is not iterable",
+      "duration": 0,
+      "timestamp": "2026-06-16T09:17:26.871072"
+    },
+    {
+      "name": "Travel - Page Load",
+      "status": "PASSED",
+      "message": "Travel page loaded",
+      "duration": 0,
+      "timestamp": "2026-06-16T09:17:28.806641"
+    },
+    {
+      "name": "Travel - Booking Tabs",
+      "status": "PASSED",
+      "message": "Flights: False, Hotels: False",
+      "duration": 0,
+      "timestamp": "2026-06-16T09:17:28.823953"
+    },
+    {
+      "name": "Travel - Book Flight",
+      "status": "FAILED",
+      "message": "Booking form",
+      "duration": 0,
+      "timestamp": "2026-06-16T09:17:28.826925"
+    },
+    {
+      "name": "Travel - Trip Types",
+      "status": "PASSED",
+      "message": "One way: False, Round trip: False",
+      "duration": 0,
+      "timestamp": "2026-06-16T09:17:28.831605"
+    },
+    {
+      "name": "Travel - Location Selectors",
+      "status": "PASSED",
+      "message": "From: False, To: False",
+      "duration": 0,
+      "timestamp": "2026-06-16T09:17:28.835629"
+    },
+    {
+      "name": "Travel - Default Cities",
+      "status": "PASSED",
+      "message": "BLR: False, DEL: False",
+      "duration": 0,
+      "timestamp": "2026-06-16T09:17:28.840515"
+    },
+    {
+      "name": "Travel - Date Selectors",
+      "status": "PASSED",
+      "message": "Departure: False, Return: False",
+      "duration": 0,
+      "timestamp": "2026-06-16T09:17:28.844191"
+    },
+    {
+      "name": "Travel - Travellers",
+      "status": "PASSED",
+      "message": "Travellers: False, Class: False",
+      "duration": 0,
+      "timestamp": "2026-06-16T09:17:28.848437"
+    },
+    {
+      "name": "Travel - Search Button",
+      "status": "FAILED",
+      "message": "Search flights",
+      "duration": 0,
+      "timestamp": "2026-06-16T09:17:28.850282"
+    },
+    {
+      "name": "Travel - Your Trips",
+      "status": "PASSED",
+      "message": "Your Trips section: False",
+      "duration": 0,
+      "timestamp": "2026-06-16T09:17:28.852774"
+    },
+    {
+      "name": "Navigation - Menu Items",
+      "status": "PASSED",
+      "message": "Found: Home, Expenses, Finances, Travel",
+      "duration": 0,
+      "timestamp": "2026-06-16T09:17:28.860832"
+    }
+  ]
+}

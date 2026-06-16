@@ -1,41 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 
-<suite name="AI-Powered Playwright Testing Suite" parallel="tests" thread-count="3">
+<suite name="VATECH Benefits - AI-Powered Testing Suite" parallel="tests" thread-count="2">
     <listeners>
         <listener class-name="com.qa.utils.TestListener"/>
     </listeners>
 
     <!-- Authentication Tests -->
-    <test name="Authentication Tests" enabled="true">
+    <test name="VATECH Authentication Tests" enabled="true">
         <classes>
-            <class name="com.qa.auth.LoginTests"/>
+            <class name="com.qa.auth.VatechLoginTests"/>
         </classes>
     </test>
 
     <!-- Exploratory Tests -->
-    <test name="Exploratory Tests" enabled="true">
+    <test name="VATECH Exploratory Tests" enabled="true">
         <classes>
             <class name="com.qa.exploratory.ExploratoryTests"/>
         </classes>
     </test>
 
     <!-- Dashboard Tests -->
-    <test name="Dashboard Tests" enabled="false">
+    <test name="VATECH Dashboard Tests" enabled="true">
         <classes>
             <class name="com.qa.modules.DashboardTests"/>
         </classes>
     </test>
 
-    <!-- Module Tests -->
-    <test name="Module Tests" enabled="false">
-        <packages>
-            <package name="com.qa.modules.*"/>
-        </packages>
+    <!-- Expenses Module Tests -->
+    <test name="VATECH Expenses Tests" enabled="true">
+        <classes>
+            <class name="com.qa.modules.ExpensesTests"/>
+        </classes>
+    </test>
+
+    <!-- Finances Module Tests -->
+    <test name="VATECH Finances Tests" enabled="true">
+        <classes>
+            <class name="com.qa.modules.FinancesTests"/>
+        </classes>
+    </test>
+
+    <!-- Travel Module Tests -->
+    <test name="VATECH Travel Tests" enabled="true">
+        <classes>
+            <class name="com.qa.modules.TravelTests"/>
+        </classes>
     </test>
 
     <!-- E2E Tests -->
-    <test name="E2E Tests" enabled="false">
+    <test name="VATECH E2E Tests" enabled="false">
         <classes>
             <class name="com.qa.e2e.CompleteFlowTests"/>
         </classes>

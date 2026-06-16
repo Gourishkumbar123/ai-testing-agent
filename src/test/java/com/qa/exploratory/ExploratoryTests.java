@@ -1,8 +1,9 @@
 package com.qa.exploratory;
 
+import com.qa.pages.VatechLoginPage;
 import com.qa.pages.DashboardPage;
 import com.qa.utils.*;
-import com.qa.utils.TestDataGenerator;
+import com.qa.config.TestConfig;
 
 import org.testng.Assert;
 import org.testng.annotations.*;
@@ -10,118 +11,147 @@ import org.testng.annotations.*;
 import java.util.*;
 
 /**
- * 🔎 AI-Driven Exploratory Testing - Auto-discovers and tests elements.
+ * 🔎 AI-Driven Exploratory Testing for VATECH Benefits Application
+ * Auto-discovers and tests elements across all modules.
  */
 public class ExploratoryTests extends BaseTest {
+    private VatechLoginPage loginPage;
+    private DashboardPage dashboardPage;
+    private TestConfig config;
+    private boolean isLoggedIn = false;
 
-    @Test(description = "Discover all interactive elements on the page")
-    public void testDiscoverElements() {
-        navigateToBaseUrl();
+    @BeforeMethod
+    public void setUpPages() {
+        loginPage = new VatechLoginPage(page);
+        dashboardPage = new DashboardPage(page);
+        config = TestConfig.getInstance();
         
-        DashboardPage pageUnderTest = new DashboardPage(page);
-        Map<String, List<DashboardPage.ElementInfo>> elements = pageUnderTest.discoverInteractiveElements();
+        // Login if not already logged in
+        if (!isLoggedIn) {
+            page.goto(config.getBaseUrl());
+            String mobile = config.getProperty("test.user.mobile", "8147429806");
+            String password = config.getProperty("test.user.password", "Vatech@123");
+            loginPage.login(mobile, password);
+            isLoggedIn = true;
+        }
+    }
+
+    @Test(description = "VATECH - Discover all interactive elements on Dashboard")
+    public void testDiscoverDashboardElements() {
+        page.goto(config.getBaseUrl() + "/dashboard");
+        page.waitForLoadState(com.microsoft.playwright.LoadState.NETWORKIDLE);
         
-        // Log discoveries
+        Map<String, List<DashboardPage.ElementInfo>> elements = dashboardPage.discoverInteractiveElements();
+        
         for (Map.Entry<String, List<DashboardPage.ElementInfo>> entry : elements.entrySet()) {
             System.out.println("[Exploratory] Found " + entry.getValue().size() + " " + entry.getKey());
         }
         
-        // Record in memory
-        getMemoryTracker().recordModuleDiscovery("Exploratory Testing", "Auto-discovers page elements");
-        
+        getMemoryTracker().recordModuleDiscovery("Dashboard", "Auto-discovers page elements");
         Assert.assertNotNull(elements);
     }
 
-    @Test(description = "Test all buttons on the page")
-    public void testExploreAllButtons() {
-        navigateToBaseUrl();
+    @Test(description = "VATECH - Discover navigation menu items")
+    public void testDiscoverNavigation() {
+        page.goto(config.getBaseUrl() + "/dashboard");
         
-        DashboardPage pageUnderTest = new DashboardPage(page);
-        List<DashboardPage.ElementInfo> buttons = pageUnderTest.discoverButtons();
-        
-        System.out.println("[Exploratory] Exploring " + buttons.size() + " buttons");
-        
-        for (DashboardPage.ElementInfo button : buttons) {
-            if (button.isVisible) {
-                System.out.println("[Exploratory] Testing button: " + button.text);
-                // Don't actually click - just log for exploratory testing
-            }
-        }
-        
-        Assert.assertTrue(buttons.size() >= 0);
-    }
-
-    @Test(description = "Discover and analyze all links")
-    public void testExploreLinks() {
-        navigateToBaseUrl();
-        
-        DashboardPage pageUnderTest = new DashboardPage(page);
-        List<DashboardPage.ElementInfo> links = pageUnderTest.discoverLinks();
+        // Discover menu links
+        List<DashboardPage.ElementInfo> links = dashboardPage.discoverLinks();
         
         System.out.println("[Exploratory] Found " + links.size() + " links");
         
         for (DashboardPage.ElementInfo link : links) {
             if (link.href != null) {
                 System.out.println("[Exploratory] Link: " + link.text + " -> " + link.href);
+                // Record in knowledge graph
+                if (!link.href.contains("#") && !link.href.isEmpty()) {
+                    getMemoryTracker().addToKnowledgeGraph("Dashboard", link.text, "navigation");
+                }
             }
         }
         
         getMemoryTracker().recordModuleDiscovery("Navigation", "Discovered links and navigation");
     }
 
-    @Test(description = "Discover all forms and inputs")
-    public void testExploreForms() {
-        navigateToBaseUrl();
+    @Test(description = "VATECH - Explore Expenses module")
+    public void testExploreExpensesModule() {
+        page.goto(config.getBaseUrl() + "/expense");
+        page.waitForLoadState(com.microsoft.playwright.LoadState.NETWORKIDLE);
         
-        DashboardPage pageUnderTest = new DashboardPage(page);
-        List<DashboardPage.ElementInfo> forms = pageUnderTest.discoverForms();
-        List<DashboardPage.ElementInfo> inputs = pageUnderTest.discoverInputs();
+        Map<String, List<DashboardPage.ElementInfo>> elements = dashboardPage.discoverInteractiveElements();
         
-        System.out.println("[Exploratory] Found " + forms.size() + " forms with " + inputs.size() + " inputs");
-        
-        // Record discovery
-        getMemoryTracker().recordModuleDiscovery("Forms Module", 
-            "Discovered " + forms.size() + " forms and " + inputs.size() + " input fields");
-    }
-
-    @Test(description = "Analyze page accessibility")
-    public void testAccessibilityAnalysis() {
-        navigateToBaseUrl();
-        
-        DashboardPage pageUnderTest = new DashboardPage(page);
-        
-        boolean hasLabels = pageUnderTest.areFormsAccessible();
-        boolean hasAltText = pageUnderTest.hasImagesWithAltText();
-        
-        System.out.println("[Exploratory] Accessibility - Forms labeled: " + hasLabels);
-        System.out.println("[Exploratory] Accessibility - Images have alt: " + hasAltText);
-        
-        if (!hasLabels) {
-            System.out.println("[Exploratory] ⚠️ Some form inputs lack labels");
-        }
-        if (!hasAltText) {
-            System.out.println("[Exploratory] ⚠️ Some images lack alt text");
+        System.out.println("[Exploratory] Expenses module elements:");
+        for (Map.Entry<String, List<DashboardPage.ElementInfo>> entry : elements.entrySet()) {
+            System.out.println("[Exploratory]   " + entry.getKey() + ": " + entry.getValue().size());
         }
         
-        getMemoryTracker().recordModuleDiscovery("Accessibility", 
-            "Forms accessible: " + hasLabels + ", Images alt: " + hasAltText);
+        // Check for filter inputs
+        List<DashboardPage.ElementInfo> inputs = dashboardPage.discoverInputs();
+        System.out.println("[Exploratory] Found " + inputs.size() + " input fields in Expenses");
+        
+        getMemoryTracker().recordModuleDiscovery("Expenses Module", 
+            "Discovered " + inputs.size() + " filters and inputs");
     }
 
-    @Test(description = "Monitor console errors")
+    @Test(description = "VATECH - Explore Finances/Passbook module")
+    public void testExploreFinancesModule() {
+        page.goto(config.getBaseUrl() + "/passbook");
+        page.waitForLoadState(com.microsoft.playwright.LoadState.NETWORKIDLE);
+        
+        Map<String, List<DashboardPage.ElementInfo>> elements = dashboardPage.discoverInteractiveElements();
+        
+        System.out.println("[Exploratory] Finances module elements:");
+        for (Map.Entry<String, List<DashboardPage.ElementInfo>> entry : elements.entrySet()) {
+            System.out.println("[Exploratory]   " + entry.getKey() + ": " + entry.getValue().size());
+        }
+        
+        // Check for date inputs and wallet selector
+        List<DashboardPage.ElementInfo> inputs = dashboardPage.discoverInputs();
+        System.out.println("[Exploratory] Found " + inputs.size() + " input fields in Finances");
+        
+        getMemoryTracker().recordModuleDiscovery("Finances Module", 
+            "Discovered " + inputs.size() + " inputs and filters");
+    }
+
+    @Test(description = "VATECH - Explore Travel module")
+    public void testExploreTravelModule() {
+        page.goto(config.getBaseUrl() + "/travel");
+        page.waitForLoadState(com.microsoft.playwright.LoadState.NETWORKIDLE);
+        
+        Map<String, List<DashboardPage.ElementInfo>> elements = dashboardPage.discoverInteractiveElements();
+        
+        System.out.println("[Exploratory] Travel module elements:");
+        for (Map.Entry<String, List<DashboardPage.ElementInfo>> entry : elements.entrySet()) {
+            System.out.println("[Exploratory]   " + entry.getKey() + ": " + entry.getValue().size());
+        }
+        
+        // Check for flight search form
+        List<DashboardPage.ElementInfo> buttons = dashboardPage.discoverButtons();
+        System.out.println("[Exploratory] Found " + buttons.size() + " buttons in Travel");
+        
+        getMemoryTracker().recordModuleDiscovery("Travel Module", 
+            "Discovered " + buttons.size() + " buttons for flight/hotel search");
+    }
+
+    @Test(description = "VATECH - Monitor console errors across all pages")
     public void testConsoleErrors() {
-        navigateToBaseUrl();
-        
         List<String> errors = new ArrayList<>();
+        
         page.onConsole(msg -> {
             if (msg.type() == com.microsoft.playwright.ConsoleMessage.Type.ERROR) {
                 errors.add(msg.text());
             }
         });
         
-        page.waitForTimeout(2000);
+        // Visit each page
+        String[] pages = {"/dashboard", "/expense", "/passbook", "/travel"};
+        for (String url : pages) {
+            page.goto(config.getBaseUrl() + url);
+            page.waitForTimeout(1000);
+        }
         
         if (errors.isEmpty()) {
-            System.out.println("[Exploratory] ✓ No console errors detected");
+            System.out.println("[Exploratory] ✓ No console errors detected across all pages");
         } else {
             System.out.println("[Exploratory] ⚠️ Found " + errors.size() + " console errors:");
             for (String error : errors) {
@@ -133,15 +163,14 @@ public class ExploratoryTests extends BaseTest {
             errors.isEmpty() ? "No errors" : errors.size() + " errors found");
     }
 
-    @Test(description = "Test responsive design")
+    @Test(description = "VATECH - Test responsive design")
     public void testResponsiveDesign() {
-        navigateToBaseUrl();
+        page.goto(config.getBaseUrl() + "/dashboard");
         
         // Test desktop
         page.setViewportSize(1920, 1080);
         page.waitForTimeout(500);
-        String desktopTitle = page.title();
-        System.out.println("[Exploratory] Desktop (1920x1080): " + desktopTitle);
+        System.out.println("[Exploratory] Desktop (1920x1080): " + page.title());
         
         // Test tablet
         page.setViewportSize(768, 1024);
@@ -156,57 +185,47 @@ public class ExploratoryTests extends BaseTest {
         getMemoryTracker().recordModuleDiscovery("Responsive Design", "Tested desktop, tablet, mobile");
     }
 
-    @Test(description = "Measure page performance")
+    @Test(description = "VATECH - Measure page performance")
     public void testPerformanceMetrics() {
-        navigateToBaseUrl();
+        String[] pages = {"/dashboard", "/expense", "/passbook", "/travel"};
         
-        long startTime = System.currentTimeMillis();
-        page.waitForLoadState(com.microsoft.playwright.LoadState.NETWORKIDLE);
-        long loadTime = System.currentTimeMillis() - startTime;
-        
-        System.out.println("[Exploratory] Page load time: " + loadTime + "ms");
-        
-        if (loadTime < 3000) {
-            System.out.println("[Exploratory] ✓ Performance is good (< 3s)");
-        } else if (loadTime < 5000) {
-            System.out.println("[Exploratory] ⚠️ Performance could be improved");
-        } else {
-            System.out.println("[Exploratory] ❌ Performance is poor (> 5s)");
+        for (String url : pages) {
+            long startTime = System.currentTimeMillis();
+            page.goto(config.getBaseUrl() + url);
+            page.waitForLoadState(com.microsoft.playwright.LoadState.NETWORKIDLE);
+            long loadTime = System.currentTimeMillis() - startTime;
+            
+            String status = loadTime < 3000 ? "✓" : (loadTime < 5000 ? "⚠️" : "❌");
+            System.out.println("[Exploratory] " + url + " load time: " + loadTime + "ms " + status);
         }
         
-        getMemoryTracker().recordModuleDiscovery("Performance", "Load time: " + loadTime + "ms");
+        getMemoryTracker().recordModuleDiscovery("Performance", "Measured load times for all pages");
     }
 
-    @Test(description = "Build knowledge graph from current page")
+    @Test(description = "VATECH - Build knowledge graph from application")
     public void testKnowledgeGraphBuilding() {
-        navigateToBaseUrl();
-        
-        DashboardPage pageUnderTest = new DashboardPage(page);
-        DashboardPage.PageAnalysis analysis = pageUnderTest.analyzePage();
+        // Build from dashboard
+        page.goto(config.getBaseUrl() + "/dashboard");
+        DashboardPage.PageAnalysis analysis = dashboardPage.analyzePage();
         
         System.out.println("[Exploratory] " + analysis.summary());
         
-        // Build knowledge graph
-        getMemoryTracker().buildFromPageAnalysis("Home", analysis);
-        
         // Add menu items to graph
         for (String menuItem : analysis.menuItems) {
-            getMemoryTracker().addToKnowledgeGraph("Home", menuItem, "navigation");
+            getMemoryTracker().addToKnowledgeGraph("Dashboard", menuItem, "navigation");
         }
         
         System.out.println("[Exploratory] ✓ Knowledge graph updated");
     }
 
-    @Test(description = "Generate coverage insights")
+    @Test(description = "VATECH - Generate coverage insights")
     public void testCoverageInsights() {
-        navigateToBaseUrl();
-        
         MemoryTracker.CoverageInsights insights = getMemoryTracker().getCoverageInsights();
         
         System.out.println("[Exploratory] 📊 Coverage Report:");
         System.out.println("[Exploratory]   Total Modules: " + insights.totalModules);
         System.out.println("[Exploratory]   Tested: " + insights.testedModules);
-        System.out.println("[Exploratory]   Untested: " + insights.untestedModules);
+        System.out.println("[Exploratory]   Discovered: " + (insights.totalModules - insights.untestedModules));
         System.out.println("[Exploratory]   Coverage: " + String.format("%.1f%%", insights.coveragePercentage));
         
         // Generate suggestions
@@ -219,8 +238,8 @@ public class ExploratoryTests extends BaseTest {
 
     @AfterClass
     public void recordExploratoryCoverage() {
-        getMemoryTracker().recordModuleTest("Exploratory Testing", 10,
-            Arrays.asList("discovery", "elements", "accessibility", "performance"));
+        getMemoryTracker().recordModuleTest("Exploratory Testing", 12,
+            Arrays.asList("discovery", "navigation", "elements", "accessibility", "performance"));
         System.out.println("[Exploratory] ✓ Exploratory test coverage recorded");
     }
 }

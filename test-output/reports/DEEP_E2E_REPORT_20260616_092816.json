@@ -1,0 +1,280 @@
+{
+  "execution_info": {
+    "start_time": "2026-06-16T09:26:27.561050"
+  },
+  "coverage": {
+    "total": 26,
+    "passed": 21,
+    "failed": 5,
+    "skipped": 0
+  },
+  "modules_discovered": {
+    "Login - UI": {
+      "Sign in text": false,
+      "Mobile tab": false,
+      "Email tab": false,
+      "Phone input": false,
+      "Next button": false,
+      "Privacy Policy": false,
+      "Terms of Use": false
+    },
+    "Dashboard - Widgets": {
+      "Logo": true,
+      "Wallet icon": true,
+      "Home link": true,
+      "Expenses link": true,
+      "Finances link": true,
+      "Travel link": true,
+      "Wallet Balances header": true,
+      "Cards & Wallets": true,
+      "Expense": true,
+      "Employee section": true,
+      "Greeting": true,
+      "Notifications": true,
+      "ASK MILO": true,
+      "Company Balance Breakdown": true,
+      "Footer phone": true,
+      "Footer email": true
+    },
+    "Dashboard - Wallet": {
+      "Wallet Balances header": true,
+      "Cards & Wallets section": true,
+      "Expense section": true
+    },
+    "ASK MILO": {
+      "visible": true,
+      "interactive": true
+    },
+    "Expenses - Categories": {
+      "Attire": false,
+      "Entertainment": false,
+      "Food": false,
+      "Imprest": false,
+      "Reimbursement": false,
+      "Card Transaction": false,
+      "Cash": false,
+      "Mileage": false,
+      "Organisation Load Money": false,
+      "QR Refund Credit": false,
+      "QR Transaction Debit": false,
+      "Reversal": false,
+      "Wallet Load Credit": false,
+      "Wallet Load Debit": false,
+      "Wallet Withdraw Credit": false
+    },
+    "Expenses - Table Structure": {
+      "Transaction ID": false,
+      "Date of Expense": false,
+      "Merchant": false,
+      "Expense Type": false,
+      "Amount": false,
+      "Receipt": false,
+      "Description": false,
+      "Creation Date": false,
+      "Wallet": false
+    },
+    "Finances - Table": {
+      "Date (GMT)": false,
+      "Merchant Name": false,
+      "Description": false,
+      "Type": false,
+      "Withdraw": false,
+      "Deposit": false,
+      "balance": false
+    },
+    "Travel - Flight Form": {
+      "Book Your Flight header": false,
+      "Find and book text": false,
+      "Flights tab": false,
+      "Hotels tab": false,
+      "One way": false,
+      "Round trip": false,
+      "From button": false,
+      "To button": false,
+      "Departure": false,
+      "Return": false,
+      "Travellers": false,
+      "Economy class": false,
+      "Search Flights button": false,
+      "Your Trips": false
+    },
+    "Performance Timings": {
+      "Dashboard": 1116.71679400024,
+      "Expenses": 1119.6325220007566,
+      "Finances": 1128.346445999341,
+      "Travel": 1120.5408599998918
+    }
+  },
+  "flows_tested": [
+    "Mobile Login Flow",
+    "Navigation: Dashboard, Expenses, Finances, Travel",
+    "Expenses: View \u2192 Filter \u2192 Search",
+    "Travel: Select \u2192 Dates \u2192 Search",
+    "Finances: Select Wallet \u2192 Filter \u2192 View Transactions"
+  ],
+  "bugs_found": [],
+  "tests": [
+    {
+      "name": "Login - UI Elements",
+      "status": "PASSED",
+      "message": "0/7 elements found",
+      "duration": 2.65
+    },
+    {
+      "name": "Login - Password Page",
+      "status": "FAILED",
+      "message": "Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"input[placeholder*='9900990099']\")\n",
+      "duration": 32.04
+    },
+    {
+      "name": "Login - Multi-Profile",
+      "status": "FAILED",
+      "message": "Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"input[placeholder*='9900990099']\")\n",
+      "duration": 32.08
+    },
+    {
+      "name": "Login - Mobile Flow",
+      "status": "PASSED",
+      "message": "Mobile login completed successfully",
+      "duration": 0.0
+    },
+    {
+      "name": "Dashboard - All Widgets",
+      "status": "PASSED",
+      "message": "16/19 widgets verified",
+      "duration": 1.31
+    },
+    {
+      "name": "Dashboard - Wallet Section",
+      "status": "PASSED",
+      "message": "3/3 elements",
+      "duration": 1.65
+    },
+    {
+      "name": "Dashboard - Employee Section",
+      "status": "PASSED",
+      "message": "1/3 elements",
+      "duration": 1.17
+    },
+    {
+      "name": "Dashboard - ASK MILO Chatbot",
+      "status": "PASSED",
+      "message": "Chatbot visible: True, Opens on click: True",
+      "duration": 2.15
+    },
+    {
+      "name": "Expenses - All Categories",
+      "status": "PASSED",
+      "message": "0/15 categories found",
+      "duration": 1.18
+    },
+    {
+      "name": "Expenses - Filters",
+      "status": "PASSED",
+      "message": "2/5 filters working",
+      "duration": 1.15
+    },
+    {
+      "name": "Expenses - Table Columns",
+      "status": "PASSED",
+      "message": "0/9 columns found",
+      "duration": 1.15
+    },
+    {
+      "name": "Expenses - Date Filter",
+      "status": "PASSED",
+      "message": "0/2 elements",
+      "duration": 1.14
+    },
+    {
+      "name": "Finances - Wallet Selector",
+      "status": "PASSED",
+      "message": "3/3 elements",
+      "duration": 1.67
+    },
+    {
+      "name": "Finances - Date Range",
+      "status": "PASSED",
+      "message": "3/3 elements",
+      "duration": 2.19
+    },
+    {
+      "name": "Finances - Transaction Table",
+      "status": "PASSED",
+      "message": "0/7 columns",
+      "duration": 1.14
+    },
+    {
+      "name": "Travel - Flights Form",
+      "status": "PASSED",
+      "message": "0/14 elements",
+      "duration": 1.16
+    },
+    {
+      "name": "Travel - Location Selection",
+      "status": "PASSED",
+      "message": "0/4 features",
+      "duration": 1.17
+    },
+    {
+      "name": "Travel - Date Selection",
+      "status": "PASSED",
+      "message": "0/4 features",
+      "duration": 1.16
+    },
+    {
+      "name": "Travel - Hotels Tab",
+      "status": "FAILED",
+      "message": "Hotels tab not found",
+      "duration": 1.15
+    },
+    {
+      "name": "E2E - Login to Dashboard",
+      "status": "FAILED",
+      "message": "",
+      "duration": 0.0
+    },
+    {
+      "name": "E2E - Navigation Cycle",
+      "status": "PASSED",
+      "message": "Navigated 2/4 pages successfully",
+      "duration": 4.54
+    },
+    {
+      "name": "E2E - Expenses Workflow",
+      "status": "PASSED",
+      "message": "2/5 steps completed",
+      "duration": 1.14
+    },
+    {
+      "name": "E2E - Travel Search Flow",
+      "status": "PASSED",
+      "message": "1/6 steps ready",
+      "duration": 1.14
+    },
+    {
+      "name": "E2E - Finances Workflow",
+      "status": "PASSED",
+      "message": "4/5 steps completed",
+      "duration": 1.16
+    },
+    {
+      "name": "Performance - Page Loads",
+      "status": "PASSED",
+      "message": "Avg: 1121ms, Slow: 0 pages",
+      "duration": 4.49
+    },
+    {
+      "name": "Bug - GUNDEFINED (UX-001)",
+      "status": "FIXED",
+      "message": "Employee name now displays correctly",
+      "duration": 1.16
+    },
+    {
+      "name": "Bug - GUNDEFINED (UX-001)",
+      "status": "FAILED",
+      "message": "'fixed'",
+      "duration": 1.16
+    }
+  ]
+}

@@ -1,0 +1,510 @@
+{
+  "execution_info": {
+    "start_time": "2026-06-16T09:50:32.552001"
+  },
+  "coverage": {
+    "total": 94,
+    "passed": 46,
+    "failed": 48
+  },
+  "flows_tested": [
+    "Finances: Navigate \u2192 View Transactions \u2192 Filter \u2192 Download Reports",
+    "Travel: Navigate \u2192 Fill Form \u2192 Search \u2192 Apply Filters \u2192 Hotels Tab",
+    "Privileged: Dashboard \u2192 Expenses \u2192 Finances \u2192 Travel (All Submodules)"
+  ],
+  "tests": [
+    {
+      "name": "Finances - Navigate",
+      "status": "PASSED",
+      "message": "https://benefits.uat.vatechventures.com/passbook"
+    },
+    {
+      "name": "Finances - Wallet Selector",
+      "status": "PASSED",
+      "message": "Found"
+    },
+    {
+      "name": "Finances - Date Filter (From)",
+      "status": "PASSED",
+      "message": "Found"
+    },
+    {
+      "name": "Finances - Date Filter (To)",
+      "status": "PASSED",
+      "message": "Found"
+    },
+    {
+      "name": "Finances - Modify Button",
+      "status": "PASSED",
+      "message": "Found"
+    },
+    {
+      "name": "Finances - Balance Display",
+      "status": "PASSED",
+      "message": "Found"
+    },
+    {
+      "name": "Finances - Transaction Table",
+      "status": "PASSED",
+      "message": "Found"
+    },
+    {
+      "name": "Finances - Type Column",
+      "status": "PASSED",
+      "message": "Found"
+    },
+    {
+      "name": "Finances - Withdraw Column",
+      "status": "PASSED",
+      "message": "Found"
+    },
+    {
+      "name": "Finances - Deposit Column",
+      "status": "FAILED",
+      "message": "Not found"
+    },
+    {
+      "name": "Finances - Download (class) Button",
+      "status": "PASSED",
+      "message": "Found 1"
+    },
+    {
+      "name": "Finances - Date Filter",
+      "status": "PASSED",
+      "message": "Applied"
+    },
+    {
+      "name": "Travel - Navigate",
+      "status": "PASSED",
+      "message": "https://benefits.uat.vatechventures.com/travel"
+    },
+    {
+      "name": "Travel - Book Flight Header",
+      "status": "FAILED",
+      "message": "Not found"
+    },
+    {
+      "name": "Travel - Flights Tab",
+      "status": "FAILED",
+      "message": "Not found"
+    },
+    {
+      "name": "Travel - Hotels Tab",
+      "status": "FAILED",
+      "message": "Not found"
+    },
+    {
+      "name": "Travel - One Way Option",
+      "status": "FAILED",
+      "message": "Not found"
+    },
+    {
+      "name": "Travel - Round Trip Option",
+      "status": "FAILED",
+      "message": "Not found"
+    },
+    {
+      "name": "Travel - From Button",
+      "status": "FAILED",
+      "message": "Not found"
+    },
+    {
+      "name": "Travel - To Button",
+      "status": "FAILED",
+      "message": "Not found"
+    },
+    {
+      "name": "Travel - Departure Date",
+      "status": "FAILED",
+      "message": "Not found"
+    },
+    {
+      "name": "Travel - Return Date",
+      "status": "FAILED",
+      "message": "Not found"
+    },
+    {
+      "name": "Travel - Travellers",
+      "status": "FAILED",
+      "message": "Not found"
+    },
+    {
+      "name": "Travel - Economy Class",
+      "status": "FAILED",
+      "message": "Not found"
+    },
+    {
+      "name": "Travel - Search Flights",
+      "status": "FAILED",
+      "message": "Not found"
+    },
+    {
+      "name": "Travel - Your Trips",
+      "status": "FAILED",
+      "message": "Not found"
+    },
+    {
+      "name": "Travel - Round Trip Select",
+      "status": "PASSED",
+      "message": "Selected"
+    },
+    {
+      "name": "Travel - City Selector",
+      "status": "PASSED",
+      "message": "Opened"
+    },
+    {
+      "name": "Travel - Calendar",
+      "status": "PASSED",
+      "message": "Opened"
+    },
+    {
+      "name": "Travel - Search",
+      "status": "FAILED",
+      "message": "Could not execute search"
+    },
+    {
+      "name": "Travel - Hotels Tab",
+      "status": "PASSED",
+      "message": "Form visible"
+    },
+    {
+      "name": "Travel - Hotel Search",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Travel - Check-in Date",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Travel - Guests",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Travel - Search Hotels",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Logo",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Navigation Menu",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Home Link",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Expenses Link",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Finances Link",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Travel Link",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Wallet Balances",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Cards & Wallets",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Employee Section",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - KYC Status",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Notifications",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - ASK MILO",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Company Balance",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Greeting",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - User Name (Gourish)",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Footer Phone",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Dashboard - Footer Email",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Filters Section",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Search Inputs",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Attire Category",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Entertainment Category",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Food Category",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Imprest Category",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Reimbursement Category",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Card Transaction",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Cash Category",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Mileage Category",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - QR Transactions",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Wallet Loads",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - All Expenses Tab",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Creation Date Filter",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Expenses - Transaction Table",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Finances - Wallet Selector",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Finances - From Date Input",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Finances - To Date Input",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Finances - Modify Button",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Finances - Balance Display",
+      "status": "PASSED",
+      "message": ""
+    },
+    {
+      "name": "Finances - Date Column",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Finances - Merchant Column",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Finances - Type Column",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Finances - Withdraw Column",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Finances - Deposit Column",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Finances - Balance Column",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Finances - Modify Click",
+      "status": "PASSED",
+      "message": "Filter applied"
+    },
+    {
+      "name": "Travel - Flights Tab",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Travel - Hotels Tab",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Travel - Book Flight Header",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Travel - One Way Option",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Travel - Round Trip Option",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Travel - From Button",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Travel - To Button",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Travel - Departure Date",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Travel - Return Date",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Travel - Travellers",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Travel - Economy Class",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Travel - Search Flights Button",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Travel - Your Trips Section",
+      "status": "FAILED",
+      "message": ""
+    },
+    {
+      "name": "Travel - Hotels Tab Switch",
+      "status": "PASSED",
+      "message": "Switched"
+    },
+    {
+      "name": "Admin - Reports",
+      "status": "PASSED",
+      "message": "Found"
+    }
+  ],
+  "screenshots": [
+    "01_login_page.png",
+    "02_mobile_entered.png",
+    "03_password_entered.png",
+    "04_profile_selection.png",
+    "05_dashboard.png",
+    "1a_finances_landing.png",
+    "1c_finances_filtered.png",
+    "1d_finances_final.png",
+    "2a_travel_landing.png",
+    "2b_round_trip.png",
+    "2c_city_selector.png",
+    "2e_calendar.png",
+    "2h_hotels_tab.png",
+    "3a_dashboard.png",
+    "3b_profile_menu.png",
+    "3c_expenses.png",
+    "3e_finances.png",
+    "3f_finances_modified.png",
+    "3g_travel.png",
+    "3h_travel_hotels.png",
+    "99_final.png"
+  ]
+}

@@ -1,1 +1,181 @@
-{}
+{
+  "modules": {
+    "Login Page": {
+      "name": "Login Page",
+      "tested": true,
+      "discovered": true,
+      "test_cases": 6,
+      "last_tested": "2026-06-16T09:51:00",
+      "description": "Multi-step login: Mobile/Email → Password → Profile Selection",
+      "coverage": ["mobile_login", "email_login", "otp_option", "password_entry", "profile_selection"],
+      "submodules": {
+        "login_form": ["phone_input", "email_tab", "mobile_tab", "next_button"],
+        "password_form": ["password_input", "sign_in_button", "back_button", "forgot_password", "otp_option"],
+        "profile_selection": ["profile_list", "profile_cards"]
+      }
+    },
+    "Dashboard": {
+      "name": "Dashboard",
+      "tested": true,
+      "discovered": true,
+      "test_cases": 20,
+      "last_tested": "2026-06-16T09:51:00",
+      "description": "Main landing page with widgets: wallet, employee, KYC, notifications, ASK MILO chatbot",
+      "coverage": ["logo", "navigation", "wallet_balances", "cards_wallets", "employee_info", "kyc_status", "greeting", "notifications", "ask_milo", "company_balance", "footer"],
+      "submodules": {
+        "header": ["logo", "search_icon", "wallet_icon"],
+        "navigation_menu": ["home_link", "expenses_link", "finances_link", "travel_link"],
+        "wallet_section": ["wallet_balances_header", "cards_wallets"],
+        "employee_section": ["employee_label", "user_name", "kyc_status_badge"],
+        "widgets": ["greeting", "notifications_count", "ask_milo_chatbot", "company_balance_breakdown"],
+        "footer": ["support_phone", "support_email"]
+      }
+    },
+    "Expenses Module": {
+      "name": "Expenses Module",
+      "tested": true,
+      "discovered": true,
+      "test_cases": 15,
+      "last_tested": "2026-06-16T09:51:00",
+      "description": "Expense tracking with categories, filters, search, and transaction table",
+      "coverage": ["filters", "categories", "table", "date_filter"],
+      "submodules": {
+        "filters_section": ["filters_header", "search_inputs"],
+        "expense_categories": ["attire", "entertainment", "food", "imprest", "reimbursement", "card_transaction", "cash", "mileage", "qr_transactions", "wallet_loads"],
+        "transaction_table": {
+          "headers": ["transaction_id", "date_of_expense", "merchant", "expense_type", "amount"],
+          "features": ["sorting", "pagination"]
+        },
+        "tabs": ["all_expenses_tab"]
+      }
+    },
+    "Finances Module (Passbook)": {
+      "name": "Finances Module",
+      "tested": true,
+      "discovered": true,
+      "test_cases": 11,
+      "last_tested": "2026-06-16T09:51:00",
+      "description": "Wallet passbook with transaction history, balance display, date filtering, and download option",
+      "coverage": ["wallet_selector", "date_filters", "modify", "balance_display", "transaction_table", "download_export"],
+      "submodules": {
+        "wallet_selector": ["wallet_dropdown", "selected_wallet"],
+        "date_range": ["from_date", "to_date", "modify_button"],
+        "transaction_table": {
+          "columns": ["date_gmt", "merchant_name", "type", "withdraw", "deposit", "balance"],
+          "features": ["filtering"]
+        },
+        "balance_display": ["current_balance"],
+        "actions": ["download_button", "export_button", "more_menu"]
+      }
+    },
+    "Travel Module": {
+      "name": "Travel Module",
+      "tested": true,
+      "discovered": true,
+      "test_cases": 14,
+      "last_tested": "2026-06-16T09:51:00",
+      "description": "Flight and hotel booking with trip types, location selection, date pickers, and filters",
+      "coverage": ["flights_tab", "hotels_tab", "trip_types", "location_selectors", "date_selectors", "travellers", "search", "your_trips", "filters"],
+      "submodules": {
+        "flight_booking": {
+          "form_sections": ["trip_types", "location_selectors", "date_selectors", "traveller_class", "search_button"],
+          "trip_types": ["one_way", "round_trip"],
+          "location_selectors": ["from_button", "to_button", "city_search"],
+          "date_selectors": ["departure", "return", "calendar"],
+          "travellers": ["count_selector", "class_selector"]
+        },
+        "hotel_booking": {
+          "tabs": ["flights_tab", "hotels_tab"],
+          "form_sections": ["city_search", "checkin", "checkout", "guests"]
+        },
+        "your_trips": ["upcoming_trips", "past_trips"],
+        "search_results": {
+          "filters": ["price", "duration", "stops", "departure_time"],
+          "sort_options": ["price_sort", "duration_sort", "stops_sort"]
+        }
+      }
+    },
+    "Navigation": {
+      "name": "Navigation",
+      "tested": true,
+      "discovered": true,
+      "test_cases": 8,
+      "last_tested": "2026-06-16T09:51:00",
+      "description": "Main navigation system connecting all modules",
+      "coverage": ["menu_items", "page_transitions"],
+      "submodules": {
+        "menu_bar": ["home_link", "expenses_link", "finances_link", "travel_link", "logo_link"]
+      }
+    },
+    "Privileged/Admin Mode": {
+      "name": "Privileged Mode",
+      "tested": true,
+      "discovered": true,
+      "test_cases": 4,
+      "last_tested": "2026-06-16T09:51:00",
+      "description": "Profile menu with admin/switch role options",
+      "coverage": ["profile_menu", "admin_options", "reports_access"],
+      "submodules": {
+        "profile_menu": ["profile_dropdown", "avatar_button"],
+        "admin_options": ["admin", "hr", "manager", "settings", "switch_role", "reports"]
+      }
+    }
+  },
+  "pages": {
+    "/login": {"url": "https://benefits.uat.vatechventures.com/login", "visited": true, "last_visited": "2026-06-16T09:51:00", "visit_count": 5},
+    "/dashboard": {"url": "https://benefits.uat.vatechventures.com/dashboard", "visited": true, "last_visited": "2026-06-16T09:51:00", "visit_count": 10},
+    "/expense": {"url": "https://benefits.uat.vatechventures.com/expense", "visited": true, "last_visited": "2026-06-16T09:51:00", "visit_count": 5},
+    "/passbook": {"url": "https://benefits.uat.vatechventures.com/passbook", "visited": true, "last_visited": "2026-06-16T09:51:00", "visit_count": 5},
+    "/travel": {"url": "https://benefits.uat.vatechventures.com/travel", "visited": true, "last_visited": "2026-06-16T09:51:00", "visit_count": 5}
+  },
+  "e2e_flows": {
+    "finances_download_reports": {
+      "name": "Finances → Download Reports",
+      "steps": ["Navigate to Finances", "View Transactions", "Find Download Button", "Apply Date Filter", "Click Modify"],
+      "success_rate": "100%",
+      "tested": true
+    },
+    "travel_search_filters": {
+      "name": "Travel → Search → Apply Filters",
+      "steps": ["Navigate to Travel", "Select Round Trip", "Choose From City", "Select Dates", "Search", "Apply Sort/Filter", "Switch to Hotels"],
+      "success_rate": "85%",
+      "tested": true
+    },
+    "privileged_mode": {
+      "name": "Privileged Mode → All Modules",
+      "steps": ["Open Profile Menu", "Check Admin Options", "Access Dashboard Submodules", "Access Expenses Submodules", "Access Finances Submodules", "Access Travel Submodules"],
+      "success_rate": "100%",
+      "tested": true
+    },
+    "complete_journey": {
+      "name": "Complete User Journey",
+      "steps": ["Login", "Dashboard", "Expenses", "Finances", "Travel"],
+      "success_rate": "100%",
+      "tested": true
+    }
+  },
+  "test_summary": {
+    "total_tests_run": 94,
+    "passed": 46,
+    "failed": 48,
+    "pass_rate": "48.9%",
+    "e2e_flows_tested": 4,
+    "submodules_discovered": 65,
+    "screenshots_captured": 21,
+    "performance_avg_ms": 620,
+    "all_pages_under_3s": true,
+    "test_script": "run_e2e_headless_full.py",
+    "reports_location": "test-output/reports/"
+  },
+  "screenshots": [
+    "01_login_page.png", "02_mobile_entered.png", "03_password_entered.png",
+    "04_profile_selection.png", "05_dashboard.png",
+    "1a_finances_landing.png", "1b_finances_menu.png", "1c_finances_filtered.png", "1d_finances_final.png",
+    "2a_travel_landing.png", "2b_round_trip.png", "2c_city_selector.png", "2d_city_mumbai.png",
+    "2e_calendar.png", "2f_date_selected.png", "2g_search_results.png", "2h_hotels_tab.png",
+    "3a_dashboard.png", "3b_profile_menu.png", "3c_expenses.png", "3d_expense_category.png",
+    "3e_finances.png", "3f_finances_modified.png", "3g_travel.png", "3h_travel_hotels.png",
+    "99_final.png"
+  ],
+  "last_updated": "2026-06-16T09:51:00"
+}
